@@ -6,6 +6,12 @@
   1. если Home Assistant запущен не от `root`:
       1. убедиться что пользователь состоит в группе bluetooth
       1. выполнены `setcap` из описания [bluetooth_le_tracker](https://www.home-assistant.io/integrations/bluetooth_le_tracker/)
+  1. если Home Assistnat запущен в контейнере, убедитесь что выполнены [рекомендации по установке](https://www.home-assistant.io/docs/installation/docker/) и контейнер запущен с:
+      1.  `--net=host`
+      1.  `--device=/PATH_TO_YOUR_USB_STICK` (если адаптер подключен по USB)
+      1.  `--privileged`
+      1.  `-v /dev/bus/usb:/dev/bus/usb` 
+      1.  `-v /var/run/dbus:/var/run/dbus`
 
 # Не получается добавить бризер
 Причин может быть много. Чтобы понять с чем именно столкнулись нужно смотреть debug-логи.
